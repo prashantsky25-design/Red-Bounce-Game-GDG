@@ -1,0 +1,51 @@
+/* Custom arcade utilities & tactile controls */
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn.is-pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6) !important;
+}
+
+#ctrl-jump.is-pressed {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #00422b, 0 0 20px rgba(78, 222, 163, 0.6) !important;
+}
+
+#game-canvas {
+  touch-action: none;
+  display: block;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.cloud-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.cloud-float-slow {
+  animation: floatSlow 9s ease-in-out infinite reverse;
+}
